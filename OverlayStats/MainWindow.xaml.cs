@@ -35,6 +35,16 @@ namespace OverlayStats
             InitializeComponent();
             Loaded += OnWindowLoaded;
             Closed += OnWindowClosed;
+            try
+            {
+                var uri = new Uri("pack://application:,,,/OverlayStats;component/eat.ico");
+                var bitmap = new System.Windows.Media.Imaging.BitmapImage(uri);
+                TrayIcon.IconSource = bitmap;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка загрузки иконки: " + ex.Message, "Упс");
+            }
         }
 
         private void OnWindowLoaded(object sender, RoutedEventArgs e)

@@ -21,7 +21,6 @@
         <TextBlock x:Name="HotspotTempText" HorizontalAlignment="Left" Margin="10,64,0,0" TextWrapping="Wrap" Text="GPU Hotspot" VerticalAlignment="Top" Foreground="White" FontSize="18" FontFamily="Unispace" OpacityMask="Black"/>
         <tb:TaskbarIcon x:Name="TrayIcon"
                 ToolTipText="OverlayStats"
-                IconSource="pack://application:,,,/OverlayStats;component/eat.ico" 
             MenuActivation="LeftOrRightClick">
             <tb:TaskbarIcon.ContextMenu>
                 <ContextMenu>
