@@ -75,9 +75,54 @@ namespace OverlayStats
             var gpuHotspotTemp = _overlayCollector.GetHotspotTemperature();
 
             // Обновляем текст в UI
-            CpuTempText.Text = $"CPU: {(cpuTemp.HasValue ? $"{cpuTemp:F0}°C" : "N/A")}";
-            GpuTempText.Text = $"GPU: {(gpuTemp.HasValue ? $"{gpuTemp:F0}°C" : "N/A")}";
-            HotspotTempText.Text = $"GPU Hotspot: {(gpuHotspotTemp.HasValue ? $"{gpuHotspotTemp:F0}°C" : "N/A")}";
+            if (cpuTemp < 71)
+            {
+                CpuTempText.Foreground = Brushes.White;
+                CpuTempText.Text = $"CPU: {(cpuTemp.HasValue ? $"{cpuTemp:F0}°C" : "N/A")}";
+            }
+            else if (cpuTemp < 81)
+            {
+                CpuTempText.Foreground = Brushes.Yellow;
+                CpuTempText.Text = $"CPU: {(cpuTemp.HasValue ? $"{cpuTemp:F0}°C" : "N/A")}";
+            }
+            else
+            {
+                CpuTempText.Foreground = Brushes.Red;
+                CpuTempText.Text = $"CPU: {(cpuTemp.HasValue ? $"{cpuTemp:F0}°C" : "N/A")}";
+            }
+
+            if (gpuTemp < 71)
+            {
+                GpuTempText.Foreground = Brushes.White;
+                GpuTempText.Text = $"GPU: {(gpuTemp.HasValue ? $"{gpuTemp:F0}°C" : "N/A")}";
+            }
+            else if (cpuTemp < 81)
+            {
+                GpuTempText.Foreground = Brushes.Yellow;
+                GpuTempText.Text = $"GPU: {(gpuTemp.HasValue ? $"{gpuTemp:F0}°C" : "N/A")}";
+            }
+            else
+            {
+                GpuTempText.Foreground = Brushes.Red;
+                GpuTempText.Text = $"GPU: {(gpuTemp.HasValue ? $"{gpuTemp:F0}°C" : "N/A")}";
+            }
+
+            if (gpuHotspotTemp < 83)
+            {
+                HotspotTempText.Foreground = Brushes.White;
+                HotspotTempText.Text = $"GPU Hotspot: {(gpuHotspotTemp.HasValue ? $"{gpuHotspotTemp:F0}°C" : "N/A")}";
+            }
+            else if (gpuHotspotTemp < 93)
+            {
+                HotspotTempText.Foreground = Brushes.Yellow;
+                HotspotTempText.Text = $"GPU Hotspot: {(gpuHotspotTemp.HasValue ? $"{gpuHotspotTemp:F0}°C" : "N/A")}";
+            }
+            else
+            {
+                HotspotTempText.Foreground = Brushes.Red;
+                HotspotTempText.Text = $"GPU Hotspot: {(gpuHotspotTemp.HasValue ? $"{gpuHotspotTemp:F0}°C" : "N/A")}";
+            }
+            
             // Добавьте другие TextBlock'и для GPU и т.д.
         }
 
