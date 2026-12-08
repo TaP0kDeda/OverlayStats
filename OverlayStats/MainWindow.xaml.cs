@@ -68,7 +68,7 @@ namespace OverlayStats
 
         private void UpdateSensors(object sender, System.EventArgs e)
         {
-            _overlayCollector.Update(); // Обновляем данные с датчиков
+            _overlayCollector.Update(); // Обновляем данные с датчика
 
             var cpuTemp = _overlayCollector.GetCpuTemperature();
             var gpuTemp = _overlayCollector.GetGpuTemperature();
